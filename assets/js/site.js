@@ -205,7 +205,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = form.elements;
-      var subject = f.subject.value || 'Enquiry from the lab website';
+      var subject = f.subject.value || 'Inquiry from the lab website';
       var body = f.message.value + '\n\n' + f.name.value + (f.affiliation.value ? '\n' + f.affiliation.value : '');
       window.location.href = 'mailto:' + form.getAttribute('data-mailto') +
         '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);

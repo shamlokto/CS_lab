@@ -23,5 +23,5 @@
 - { file: lab-image3, caption: "Wan Zhen's birthday" }
 - { file: lab-image5, caption: "Joe and Stella's farewell" }
 - { file: lab-image8, caption: "Joe and Stella's farewell" }
-- { file: lab-image7, caption: "Celebrating the graduation of Wan Zhen, Su Tong, Jia Hui and Daniel" }
+- { file: lab-image7, caption: "Celebrating the graduation of Wan Zhen, Su Tong, Jia Hui and Daniel", year: 2019 }
 - { file: lab-image6, caption: "Chinese New Year lo hei", year: 2019 }

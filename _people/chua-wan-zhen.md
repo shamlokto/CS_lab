@@ -1,5 +1,5 @@
 ---
-name: "Chua Wan Zhen"
+name: "Wan Zhen Chua"
 role: "Postdoctoral Fellow"
 order: 3
 photo: "/assets/img/people/chua-wan-zhen.webp"

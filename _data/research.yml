@@ -26,7 +26,7 @@ themes:
       division ring in sequence, starting with recruitment of the tyrosine kinase
       system CpsCD to the septum. If that sequence fails, the capsule no longer
       covers the septum and the cell becomes susceptible to complement. We are now
-      studying how capsule synthesis is synchronised with the other layers of the
+      studying how capsule synthesis is synchronized with the other layers of the
       cell envelope.
     image: /assets/img/slides/septal-kymograph.webp
     alt: Time-lapse microscopy and kymographs of capsule and cell wall synthesis at the pneumococcal septum
@@ -39,7 +39,7 @@ themes:
       We examine how variation in capsule structure changes the way pneumococci
       interact with host cells. Using human respiratory cultures, we study how
       specific glycan structures affect adhesion, shedding light on how these
-      molecular patterns influence colonisation and immune evasion. The results
+      molecular patterns influence colonization and immune evasion. The results
       inform the design of vaccines and therapies against pneumococcal disease.
     image: /assets/img/slides/glycan-binding.webp
     alt: Binding of pneumococcal capsule types to human nasal epithelial cells, plotted against capsule structure
@@ -103,7 +103,7 @@ highlights:
     image: /assets/img/research/dual-tnseq.webp
     alt: Dual Tn-seq workflow, from a transposon double-mutant library through Cre recombination to sequencing of dual barcodes
     body: >-
-      Gene redundancy makes gene function hard to characterise, because deleting
+      Gene redundancy makes gene function hard to characterize, because deleting
       one gene often has no visible effect. Dual Tn-seq assays the fitness of a
       comprehensive pool of double mutants in parallel by coupling random barcode
       transposon site sequencing with the Cre-lox system. It sampled 73% of the 1.3

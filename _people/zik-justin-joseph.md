@@ -1,5 +1,5 @@
 ---
-name: "Zik, Justin Joseph"
+name: "Justin Joseph Zik"
 role: "Postdoctoral Fellow"
 order: 2
 photo: "/assets/img/people/zik-justin-joseph.webp"
