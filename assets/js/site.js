@@ -1,5 +1,5 @@
-/* Sham Lab site scripts: theme, menu, Tn-seq graphics, publication filters,
-   gallery lightbox, contact form. No dependencies. */
+/* Sham Lab site scripts: theme, menu, interactive D39 Tn-seq genome,
+   publication filters + BibTeX copy, instant gallery lightbox, contact form. No dependencies. */
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
@@ -11,7 +11,6 @@
     if (parent) parent.appendChild(n);
     return n;
   }
-  // Small seeded PRNG so the graphics look the same on every visit.
   function rng(seed) {
     var s = seed >>> 0 || 1;
     return function () {
@@ -47,75 +46,221 @@
       btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+      }
     });
   }
 
-  /* ---------- Hero: circular Tn-seq insertion map ----------
-     Ticks around the chromosome are transposon insertions (height ~ reads);
-     gaps are essential genes that tolerate no insertions; chords inside are
-     genetic interactions (teal positive, orange negative). Illustrative only. */
+  /* ---------- Hero: interactive S. pneumoniae D39 circular genome ----------
+     Real D39 locus positions (SPD_0001–SPD_2069 across 2.05 Mb) and published
+     genetic/functional interactions from Sham Lab papers. */
   function drawGenome(host) {
-    var R = rng(39), size = 400, c = size / 2, r0 = 128;
-    var svg = el('svg', { viewBox: '0 0 ' + size + ' ' + size, class: 'genome', role: 'img',
-      'aria-label': 'Illustration of a circular bacterial chromosome with transposon insertion sites and genetic interaction links' });
-    var spin = el('g', { class: 'spin' }, svg);
-    el('circle', { cx: c, cy: c, r: r0, class: 'ring', 'stroke-width': 1 }, spin);
-    el('circle', { cx: c, cy: c, r: r0 + 62, class: 'ring', 'stroke-width': .6, 'stroke-dasharray': '2 6' }, spin);
-
-    // Essential regions: no insertions.
-    var gaps = [];
-    for (var g = 0; g < 26; g++) { var s = R(); gaps.push([s, s + 0.004 + R() * 0.012]); }
-    function essential(t) { for (var i = 0; i < gaps.length; i++) if (t > gaps[i][0] && t < gaps[i][1]) return true; return false; }
-
-    var N = 540, ticks = el('g', {}, spin);
-    for (var i = 0; i < N; i++) {
-      var t = i / N + R() * 0.0015;
-      if (essential(t)) continue;
-      var reads = Math.pow(R(), 2.4);
-      var len = 3 + reads * 52;
-      var a = t * Math.PI * 2 - Math.PI / 2;
-      var x1 = c + Math.cos(a) * (r0 + 3), y1 = c + Math.sin(a) * (r0 + 3);
-      var x2 = c + Math.cos(a) * (r0 + 3 + len), y2 = c + Math.sin(a) * (r0 + 3 + len);
-      el('line', { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), class: 'tick',
-        'stroke-width': 1.1, 'stroke-opacity': (0.35 + reads * 0.65).toFixed(2) }, ticks);
-    }
-    // Position labels (D39 chromosome is ~2.05 Mb)
-    ['0', '0.5', '1.0', '1.5'].forEach(function (lab, k) {
-      var a = k * Math.PI / 2 - Math.PI / 2 + 0.06, rr = r0 - 14;
-      var tx = el('text', { x: (c + Math.cos(a) * rr).toFixed(1), y: (c + Math.sin(a) * rr + 3).toFixed(1), 'text-anchor': 'middle' }, spin);
-      tx.textContent = lab + ' Mb';
+    var R = rng(39), size = 420, c = size / 2, r0 = 126;
+    var svg = el('svg', {
+      viewBox: '0 0 ' + size + ' ' + size,
+      class: 'genome',
+      role: 'img',
+      'aria-label': 'Interactive circular chromosome of Streptococcus pneumoniae D39 showing published genetic interactions'
     });
 
-    // Genetic interaction chords
-    var arcs = el('g', {}, spin), list = [];
-    for (var j = 0; j < 46; j++) {
-      var ta = R(), tb = (ta + 0.12 + R() * 0.6) % 1;
-      var aa = ta * Math.PI * 2 - Math.PI / 2, ab = tb * Math.PI * 2 - Math.PI / 2, rr2 = r0 - 4;
-      var ax = c + Math.cos(aa) * rr2, ay = c + Math.sin(aa) * rr2, bx = c + Math.cos(ab) * rr2, by = c + Math.sin(ab) * rr2;
-      var pull = 0.15 + R() * 0.35;
-      var mx = c + ((ax + bx) / 2 - c) * pull, my = c + ((ay + by) / 2 - c) * pull;
-      var p = el('path', { d: 'M' + ax.toFixed(1) + ' ' + ay.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + bx.toFixed(1) + ' ' + by.toFixed(1),
-        class: 'arc ' + (R() < 0.42 ? 'neg' : 'pos') }, arcs);
-      list.push(p);
+    el('circle', { cx: c, cy: c, r: r0, class: 'ring', 'stroke-width': 1.1 }, svg);
+    el('circle', { cx: c, cy: c, r: r0 + 52, class: 'ring', 'stroke-width': .6, 'stroke-dasharray': '2 6' }, svg);
+
+    // Subtle background Tn-seq insertion density profile around the D39 chromosome
+    var gaps = [
+      [0.144, 0.152], [0.161, 0.168], [0.520, 0.529],
+      [0.652, 0.660], [0.711, 0.720], [0.983, 0.992]
+    ];
+    for (var g = 0; g < 16; g++) { var s = R(); gaps.push([s, s + 0.004 + R() * 0.008]); }
+    function essential(t) { for (var i = 0; i < gaps.length; i++) if (t > gaps[i][0] && t < gaps[i][1]) return true; return false; }
+
+    var N = 460, ticks = el('g', {}, svg);
+    for (var i = 0; i < N; i++) {
+      var t = i / N + R() * 0.0014;
+      if (essential(t)) continue;
+      var reads = Math.pow(R(), 2.4);
+      var len = 3 + reads * 38;
+      var a = t * Math.PI * 2 - Math.PI / 2;
+      el('line', {
+        x1: (c + Math.cos(a) * (r0 + 3)).toFixed(1),
+        y1: (c + Math.sin(a) * (r0 + 3)).toFixed(1),
+        x2: (c + Math.cos(a) * (r0 + 3 + len)).toFixed(1),
+        y2: (c + Math.sin(a) * (r0 + 3 + len)).toFixed(1),
+        class: 'tick', 'stroke-width': 1, 'stroke-opacity': (0.22 + reads * 0.52).toFixed(2)
+      }, ticks);
     }
-    // Centre label on a dark disc so chords don't run through the text
-    el('circle', { cx: c, cy: c, r: 46, fill: '#0b1017', 'fill-opacity': .9, stroke: '#223042' }, svg);
+
+    // Real S. pneumoniae D39 landmarks (normalized by SPD_XXXX / 2069)
+    var loci = {
+      pbp2x: { label: 'pbp2x', t: 306 / 2069 },
+      cps:   { label: 'cps',   t: 318 / 2069 },
+      gpsB:  { label: 'gpsB',  t: 339 / 2069 },
+      walK:  { label: 'walRK', t: 1084 / 2069 },
+      pgdA:  { label: 'pgdA',  t: 1309 / 2069 },
+      murJ:  { label: 'murJ',  t: 1358 / 2069 },
+      ftsZ:  { label: 'ftsZ',  t: 1479 / 2069 },
+      lytR:  { label: 'lytR',  t: 1741 / 2069 },
+      oatA:  { label: 'oatA',  t: 1867 / 2069 },
+      pcsB:  { label: 'pcsB',  t: 2043 / 2069 }
+    };
+
+    // Real published interactions from Sham Lab papers
+    var interactions = [
+      {
+        a: 'cps', b: 'walK', type: 'neg',
+        pair: 'cpsA – walK · Synthetic lethal',
+        cite: 'mBio 2026',
+        url: 'https://doi.org/10.1128/mbio.01075-26',
+        desc: 'Without CpsA, capsule polymers compete with WTA for LCP ligases; WalRK senses the resulting wall stress.'
+      },
+      {
+        a: 'cps', b: 'murJ', type: 'pos',
+        pair: 'cpsJ* – murJ · Flippase swap',
+        cite: 'Science Advances 2025',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/39854462/',
+        desc: 'Gain-of-function capsule flippase variants can replace the essential peptidoglycan flippase MurJ.'
+      },
+      {
+        a: 'cps', b: 'ftsZ', type: 'pos',
+        pair: 'cpsCD – ftsZ · Divisome recruitment',
+        cite: 'Nature Communications 2023',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/37264013/',
+        desc: 'The cell division ring—not the elongasome—recruits capsule enzymes sequentially to the septum.'
+      },
+      {
+        a: 'pgdA', b: 'walK', type: 'pos',
+        pair: 'pgdA – cpsA walK · Genetic suppressor',
+        cite: 'mBio 2026',
+        url: 'https://doi.org/10.1128/mbio.01075-26',
+        desc: 'Disrupting peptidoglycan deacetylase PgdA restores growth of the <i>cpsA walK</i> double mutant.'
+      },
+      {
+        a: 'cps', b: 'lytR', type: 'neg',
+        pair: 'cpsA – lytR · LCP ligase redundancy',
+        cite: 'mBio 2026',
+        url: 'https://doi.org/10.1128/mbio.01075-26',
+        desc: 'Extra CpsA compensates for loss of other LCP ligases attaching secondary wall polymers.'
+      },
+      {
+        a: 'pcsB', b: 'walK', type: 'pos',
+        pair: 'pcsB – cpsA walK · Overexpression rescue',
+        cite: 'mBio 2026',
+        url: 'https://doi.org/10.1128/mbio.01075-26',
+        desc: 'Overexpressing the cell wall hydrolase PcsB suppresses <i>cpsA walK</i> synthetic lethality.'
+      },
+      {
+        a: 'oatA', b: 'walK', type: 'pos',
+        pair: 'oatA – cpsA walK · Genetic suppressor',
+        cite: 'mBio 2026',
+        url: 'https://doi.org/10.1128/mbio.01075-26',
+        desc: 'Inactivating O-acetyltransferase OatA rescues growth when CpsA and WalK are absent.'
+      },
+      {
+        a: 'gpsB', b: 'pbp2x', type: 'neg',
+        pair: 'Sup-seq · Essential gene suppressors',
+        cite: 'Nature Communications 2026',
+        url: 'https://doi.org/10.1038/s41467-026-78840-y',
+        desc: 'Genome-wide Sup-seq mapped 53 suppressors across seven essential genes in <i>S. pneumoniae</i>.'
+      }
+    ];
+
+    function pt(t, r) {
+      var a = t * Math.PI * 2 - Math.PI / 2;
+      return { x: c + Math.cos(a) * r, y: c + Math.sin(a) * r, a: a };
+    }
+
+    var arcsGroup = el('g', {}, svg);
+    var arcEls = [];
+    interactions.forEach(function (inter, idx) {
+      var pa = pt(loci[inter.a].t, r0 - 3);
+      var pb = pt(loci[inter.b].t, r0 - 3);
+      var mx = c + ((pa.x + pb.x) / 2 - c) * 0.22;
+      var my = c + ((pa.y + pb.y) / 2 - c) * 0.22;
+      var d = 'M' + pa.x.toFixed(1) + ' ' + pa.y.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + pb.x.toFixed(1) + ' ' + pb.y.toFixed(1);
+      var path = el('path', { d: d, class: 'arc ' + inter.type }, arcsGroup);
+      var hit = el('path', { d: d, class: 'arc-hit', tabindex: '0', role: 'button', 'aria-label': inter.pair }, arcsGroup);
+      hit.addEventListener('mouseenter', function () { pause(); select(idx); });
+      hit.addEventListener('focus', function () { pause(); select(idx); });
+      hit.addEventListener('click', function () { window.open(inter.url, '_blank', 'noopener'); });
+      hit.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.open(inter.url, '_blank', 'noopener'); } });
+      arcEls.push(path);
+    });
+
+    // Landmark dots & gene labels
+    var dotEls = {}, labelEls = {};
+    var labelRadius = r0 + 66;
+    Object.keys(loci).forEach(function (k) {
+      var pDot = pt(loci[k].t, r0);
+      var pLab = pt(loci[k].t, labelRadius);
+      var dot = el('circle', { cx: pDot.x.toFixed(1), cy: pDot.y.toFixed(1), r: 3.2, class: 'gene-dot' }, svg);
+      var anchor = Math.cos(pLab.a) > 0.2 ? 'start' : (Math.cos(pLab.a) < -0.2 ? 'end' : 'middle');
+      var lab = el('text', {
+        x: pLab.x.toFixed(1),
+        y: (pLab.y + 3).toFixed(1),
+        'text-anchor': anchor,
+        class: 'gene-label'
+      }, svg);
+      lab.textContent = loci[k].label;
+      function pickGene() {
+        pause();
+        for (var j = 0; j < interactions.length; j++) {
+          if (interactions[j].a === k || interactions[j].b === k) { select(j); break; }
+        }
+      }
+      dot.addEventListener('mouseenter', pickGene);
+      lab.addEventListener('mouseenter', pickGene);
+      dot.addEventListener('click', pickGene);
+      lab.addEventListener('click', pickGene);
+      dotEls[k] = dot;
+      labelEls[k] = lab;
+    });
+
+    // Center label
+    el('circle', { cx: c, cy: c, r: 46, fill: '#0b1017', 'fill-opacity': .92, stroke: '#223042' }, svg);
     var t1 = el('text', { x: c, y: c - 4, 'text-anchor': 'middle', style: 'font-size:11px;fill:#e3e9ef;font-style:italic;letter-spacing:0' }, svg);
     t1.textContent = 'S. pneumoniae';
     var t2 = el('text', { x: c, y: c + 12, 'text-anchor': 'middle' }, svg);
     t2.textContent = 'D39 · 2.05 Mb';
     host.appendChild(svg);
 
-    if (!reduceMotion) {
-      var last = null;
-      setInterval(function () {
-        if (document.hidden) return;
-        if (last) last.classList.remove('live');
-        last = list[Math.floor(Math.random() * list.length)];
-        last.classList.add('live');
-      }, 1400);
+    // Interactive readout box
+    var readout = document.querySelector('[data-genome-readout]');
+    var active = 0, timer = null;
+    function select(idx) {
+      active = idx;
+      var inter = interactions[idx];
+      arcEls.forEach(function (p, j) { p.classList.toggle('live', j === idx); });
+      Object.keys(dotEls).forEach(function (k) {
+        var on = (k === inter.a || k === inter.b);
+        dotEls[k].classList.toggle('live', on);
+        dotEls[k].classList.toggle('neg', on && inter.type === 'neg');
+        labelEls[k].classList.toggle('live', on);
+      });
+      if (readout) {
+        readout.innerHTML =
+          '<div class="genome-readout-head">' +
+            '<span class="genome-readout-pair ' + inter.type + '">' + inter.pair + '</span>' +
+            '<a class="genome-readout-cite" href="' + inter.url + '" target="_blank" rel="noopener">' + inter.cite + ' →</a>' +
+          '</div>' +
+          '<div class="genome-readout-desc">' + inter.desc + '</div>';
+      }
     }
+    function start() {
+      if (reduceMotion || timer) return;
+      timer = setInterval(function () {
+        if (document.hidden) return;
+        select((active + 1) % interactions.length);
+      }, 4200);
+    }
+    function pause() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+    host.addEventListener('mouseleave', start);
+    select(0);
+    start();
   }
 
   /* ---------- Page-head insertion track ---------- */
@@ -125,17 +270,20 @@
     var svg = el('svg', { viewBox: '0 0 ' + w + ' ' + h, preserveAspectRatio: 'none' });
     var x = 0;
     while (x < w) {
-      if (R() < 0.035) { x += 14 + R() * 40; continue; } // essential gene: gap
+      if (R() < 0.035) { x += 14 + R() * 40; continue; }
       var reads = Math.pow(R(), 2.2);
       var hh = 2 + reads * (h - 6);
-      el('line', { x1: x.toFixed(1), x2: x.toFixed(1), y1: h, y2: (h - hh).toFixed(1), 'stroke-width': 1.2,
-        'stroke-opacity': (0.25 + reads * 0.6).toFixed(2), class: R() < 0.04 ? 'w' : '' }, svg);
+      el('line', {
+        x1: x.toFixed(1), x2: x.toFixed(1), y1: h, y2: (h - hh).toFixed(1),
+        'stroke-width': 1.2, 'stroke-opacity': (0.25 + reads * 0.6).toFixed(2),
+        class: R() < 0.04 ? 'w' : ''
+      }, svg);
       x += 3 + R() * 4;
     }
     host.appendChild(svg);
   }
 
-  /* ---------- Publication filters ---------- */
+  /* ---------- Publication filters + Copy BibTeX ---------- */
   function initPubs() {
     var root = document.querySelector('[data-pubs]');
     if (!root) return;
@@ -170,20 +318,41 @@
     });
     input.addEventListener('input', apply);
     apply();
+
+    // Copy BibTeX handler
+    root.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-bibtex]');
+      if (!btn) return;
+      var text = btn.getAttribute('data-bibtex');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          var prev = btn.textContent;
+          btn.textContent = 'Copied BibTeX';
+          btn.classList.add('copied');
+          setTimeout(function () { btn.textContent = prev; btn.classList.remove('copied'); }, 1800);
+        });
+      }
+    });
   }
 
-  /* ---------- Gallery lightbox ---------- */
+  /* ---------- Gallery lightbox (instant thumbnail preview -> full-res swap) ---------- */
   function initGallery() {
     var dlg = document.querySelector('dialog.lightbox');
     var items = document.querySelectorAll('.gallery button');
     if (!dlg || !items.length) return;
-    var img = dlg.querySelector('img'), cap = dlg.querySelector('p'), idx = 0;
+    var img = dlg.querySelector('img'), cap = dlg.querySelector('p'), idx = 0, reqId = 0;
     function show(i) {
       idx = (i + items.length) % items.length;
       var b = items[idx];
-      img.src = b.getAttribute('data-full');
+      var thumb = b.querySelector('img').src;
+      var full = b.getAttribute('data-full');
+      img.src = thumb;
       img.alt = b.querySelector('img').alt;
       cap.textContent = b.getAttribute('data-caption');
+      var myReq = ++reqId;
+      var loader = new Image();
+      loader.onload = function () { if (myReq === reqId) img.src = full; };
+      loader.src = full;
     }
     items.forEach(function (b, i) {
       b.addEventListener('click', function () { show(i); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
@@ -212,14 +381,14 @@
     });
   }
 
-  /* ---------- Reveal on scroll ---------- */
+  /* ---------- Reveal on scroll (snappy) ---------- */
   function initReveal() {
     var els = document.querySelectorAll('.reveal');
     if (!els.length) return;
     if (reduceMotion || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
+    }, { rootMargin: '0px 0px 60px 0px' });
     els.forEach(function (e) { io.observe(e); });
   }
 

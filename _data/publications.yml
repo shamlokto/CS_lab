@@ -14,6 +14,7 @@ lab:
     year: 2026
     url: https://doi.org/10.1038/s41467-026-78840-y
     doi: 10.1038/s41467-026-78840-y
+    tldr: "TL;DR: Genome-wide suppressor screening (Sup-seq) using a single barcoded transposon library identified 53 suppressors across seven essential pneumococcal genes."
     topics: [systems]
     featured: true
     image: /assets/img/research/sup-seq.webp
@@ -25,6 +26,7 @@ lab:
     year: 2026
     url: https://doi.org/10.1128/mbio.01075-26
     doi: 10.1128/mbio.01075-26
+    tldr: "TL;DR: Without CpsA, capsule polymers compete with wall teichoic acids for LCP ligases, triggering WalRK-sensed cell wall stress."
     topics: [envelope, systems]
     featured: true
     image: /assets/img/research/walrk.webp
@@ -36,6 +38,7 @@ lab:
     year: 2026
     url: https://doi.org/10.3389/fcimb.2026.1835100
     doi: 10.3389/fcimb.2026.1835100
+    tldr: "TL;DR: Investigates why capsular polysaccharide biosynthesis is essential in serotype 1 <i>S. pneumoniae</i>."
     topics: [envelope]
 
   - title: Dual transposon sequencing profiles the genetic interaction landscape in bacteria
@@ -45,6 +48,10 @@ lab:
     year: 2025
     url: https://www.science.org/doi/10.1126/science.adt7685
     doi: 10.1126/science.adt7685
+    tldr: "TL;DR: Dual Tn-seq sampled 73% of 1.3 million possible double gene deletions in <i>S. pneumoniae</i> D39, uncovering new players in well-studied pathways."
+    links:
+      - { label: "Explorer app", url: "https://shamlokto.github.io/dual-tnseq-explorer/" }
+      - { label: "Figshare data", url: "https://doi.org/10.6084/m9.figshare.29382974.v1" }
     topics: [systems]
     featured: true
     image: /assets/img/research/dual-tnseq.webp
@@ -55,6 +62,7 @@ lab:
     details: "5 (3)"
     year: 2025
     url: https://pubmed.ncbi.nlm.nih.gov/40556784/
+    tldr: "TL;DR: Reviews how the pneumococcal capsule biosynthesis pathway can be re-engineered as a modular platform for building glycans."
     topics: [glyco, review]
 
   - title: Massively parallel barcode sequencing revealed the interchangeability of capsule transporters in <i>Streptococcus pneumoniae</i>
@@ -63,6 +71,8 @@ lab:
     details: "11 (4)"
     year: 2025
     url: https://pubmed.ncbi.nlm.nih.gov/39854462/
+    doi: 10.1126/sciadv.adr0162
+    tldr: "TL;DR: Barcode sequencing of ~6,000 flippase-cargo pairs classifies capsule flippases by specificity and isolates variants that replace MurJ."
     topics: [specificity, systems]
     image: /assets/img/research/flippase-barcode.webp
 
@@ -72,6 +82,8 @@ lab:
     details: "9 (36)"
     year: 2023
     url: https://pubmed.ncbi.nlm.nih.gov/37672581/
+    doi: 10.1126/sciadv.adi8157
+    tldr: "TL;DR: Rewires the pneumococcal capsule pathway to dissect glycosyltransferase specificity and synthesize mammalian glycans."
     topics: [specificity, glyco]
 
   - title: The divisome but not the elongasome organizes capsule synthesis in <i>Streptococcus pneumoniae</i>
@@ -80,6 +92,7 @@ lab:
     details: "14 (1)"
     year: 2023
     url: https://pubmed.ncbi.nlm.nih.gov/37264013/
+    tldr: "TL;DR: Shows that capsule enzymes are recruited sequentially to the division septum by the divisome rather than the elongasome."
     topics: [envelope]
 
   - title: Influence of glycan structure on the colonization of <i>Streptococcus pneumoniae</i> on human respiratory epithelial cells
@@ -88,6 +101,7 @@ lab:
     details: "120 (13)"
     year: 2023
     url: https://pubmed.ncbi.nlm.nih.gov/36943879/
+    tldr: "TL;DR: Links fine capsular polysaccharide structure to pneumococcal adhesion on human respiratory epithelial cells."
     topics: [host]
 
   - title: High-throughput mutagenesis and cross-complementation experiments reveal substrate preference and critical residues of the capsule transporters in <i>Streptococcus pneumoniae</i>
@@ -96,6 +110,8 @@ lab:
     details: "12 (6)"
     year: 2021
     url: https://pubmed.ncbi.nlm.nih.gov/34724815/
+    doi: 10.1128/mBio.02615-21
+    tldr: "TL;DR: Cross-complementation and Mut-seq identify central-cavity residues governing substrate recognition in pneumococcal capsule flippases."
     topics: [specificity]
 
   - title: The bacterial tyrosine kinase system CpsBCD governs the length of capsule polymers
@@ -104,6 +120,7 @@ lab:
     details: "118 (45)"
     year: 2021
     url: https://pubmed.ncbi.nlm.nih.gov/34732571/
+    tldr: "TL;DR: Demonstrates that the bacterial tyrosine kinase system CpsBCD controls capsule polymer length and coordinates capsule with peptidoglycan synthesis."
     topics: [envelope]
 
   - title: Decoding capsule synthesis in <i>Streptococcus pneumoniae</i>
@@ -112,6 +129,7 @@ lab:
     details: "45 (4)"
     year: 2021
     url: https://pubmed.ncbi.nlm.nih.gov/33338218/
+    tldr: "TL;DR: Comprehensive review of Wzy-dependent and synthase-dependent capsule biosynthesis in <i>S. pneumoniae</i>."
     topics: [review]
 
   - title: Capillary leakage provides nutrients and antioxidants for rapid pneumococcal proliferation in influenza-infected lower airways
@@ -120,6 +138,7 @@ lab:
     details: "117 (49)"
     year: 2020
     url: https://pubmed.ncbi.nlm.nih.gov/33229573/
+    tldr: "TL;DR: Shows how influenza-induced capillary leakage supplies nutrients and antioxidants that drive pneumococcal growth in the lower airways."
     topics: [host]
 
   - title: Cell envelope defects of different capsule-null mutants in K1 hypervirulent <i>Klebsiella pneumoniae</i> can affect bacterial pathogenesis
@@ -128,6 +147,7 @@ lab:
     details: "113 (5)"
     year: 2020
     url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7317392/
+    tldr: "TL;DR: Shows that blocking different steps of capsule synthesis in K1 hypervirulent <i>K. pneumoniae</i> produces distinct cell envelope defects affecting pathogenesis."
     topics: [envelope]
 
 # Selected work from before the lab (from Chris Sham's earlier profile page).

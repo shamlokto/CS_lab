@@ -1,14 +1,32 @@
 {% assign p = include.pub %}{% assign a = p.authors %}{% for n in site.data.publications.lab_authors %}{% assign b = '<b>' | append: n | append: '</b>' %}{% assign a = a | replace: n, b %}{% endfor %}
 {% if p.url %}{% assign link = p.url %}{% else %}{% assign q = p.title | strip_html | url_encode %}{% assign link = 'https://pubmed.ncbi.nlm.nih.gov/?term=' | append: q %}{% endif %}
+{% assign clean_title = p.title | strip_html %}
+{% assign first_author = p.authors | split: "," | first | split: " " | last | downcase | replace: "-", "" %}
+{% capture bibtex %}@article{ {{- first_author -}}{{ p.year }},
+  title = { {{- clean_title -}} },
+  author = { {{- p.authors -}} },
+  journal = { {{- p.journal -}} },
+  year = { {{- p.year -}} }{% if p.details %},
+  note = { {{- p.details -}} }{% endif %}{% if p.doi %},
+  doi = { {{- p.doi -}} }{% endif %}
+}{% endcapture %}
 <li class="pub" data-topics="{{ p.topics | join: ' ' }}{% if include.earlier %} earlier{% endif %}">
   <div>
     <p class="pub-title"><a href="{{ link }}">{{ p.title }}</a></p>
     <p class="pub-authors">{{ a }}</p>
+    {% if p.tldr %}<p class="pub-tldr">{{ p.tldr }}</p>{% endif %}
     <div class="pub-meta">
       <span class="pub-journal">{{ p.journal }}</span>{% if p.details %}<span class="muted">{{ p.details }}</span>{% endif %}
       {% for t in p.topics %}<span class="chip">{{ site.data.publications.topics[t] }}</span>{% endfor %}
       {% if include.earlier %}<span class="chip plain">Before NUS</span>{% endif %}
     </div>
+    {% unless include.earlier %}
+    <div class="pub-actions">
+      {% if p.doi %}<a class="pub-action" href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">DOI</a>{% elsif p.url %}<a class="pub-action" href="{{ p.url }}" target="_blank" rel="noopener">Article</a>{% endif %}
+      {% if p.links %}{% for l in p.links %}<a class="pub-action" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}{% endif %}
+      <button class="pub-action" type="button" data-bibtex="{{ bibtex | escape }}">Copy BibTeX</button>
+    </div>
+    {% endunless %}
   </div>
   {% if p.image %}<img class="pub-thumb" src="{{ p.image | relative_url }}" alt="" loading="lazy">{% endif %}
 </li>

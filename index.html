@@ -17,7 +17,7 @@ description: The Sham lab at NUS studies how Streptococcus pneumoniae builds its
     </div>
     <div class="hero-figure">
       <div data-genome></div>
-      <p class="hero-caption"><b>|</b> insertions &nbsp;·&nbsp; gaps: essential genes &nbsp;·&nbsp; chords: interactions &nbsp;·&nbsp; illustrative</p>
+      <div class="genome-readout" data-genome-readout aria-live="polite"></div>
     </div>
   </div>
   <div class="wrap stats">
@@ -50,10 +50,10 @@ description: The Sham lab at NUS studies how Streptococcus pneumoniae builds its
       <div><p class="eyebrow">Research themes</p><h2>Four questions we work on</h2></div>
       <a class="btn btn-ghost" href="{{ '/research.html' | relative_url }}">All research <span class="arrow" aria-hidden="true">→</span></a>
     </div>
-    <div class="grid grid-4">
+    <div class="grid grid-2">
       {% for t in site.data.research.themes %}
       <a class="card theme-card reveal" href="{{ '/research.html' | relative_url }}#{{ t.id }}">
-        <div class="card-media"><img src="{{ t.image | relative_url }}" alt="" loading="lazy"></div>
+        <div class="card-media contain"><img src="{{ t.image | relative_url }}" alt="{{ t.alt }}" loading="lazy"></div>
         <div class="card-body">
           <span class="code">{{ t.code }}</span>
           <h3>{{ t.title }}</h3>
