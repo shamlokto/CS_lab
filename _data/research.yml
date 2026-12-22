@@ -28,8 +28,8 @@ themes:
       covers the septum and the cell becomes susceptible to complement. We are now
       studying how capsule synthesis is synchronized with the other layers of the
       cell envelope.
-    image: /assets/img/slides/septal-kymograph.webp
-    alt: Time-lapse microscopy and kymographs of capsule and cell wall synthesis at the pneumococcal septum
+    image: /assets/img/slides/walrk-model.png
+    alt: Working model of capsule (CPS) and wall teichoic acid (WTA) attachment to peptidoglycan by CpsA and LytR, monitored by the WalK sensor kinase (Zik et al., mBio 2026)
 
   - id: host
     code: "03"
